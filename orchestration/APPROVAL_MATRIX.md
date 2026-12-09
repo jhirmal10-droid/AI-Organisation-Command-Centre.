@@ -2,18 +2,21 @@
 
 | Action | Preparation allowed | Execution requirement |
 |---|---|---|
-| Read repository files | Yes, within granted access | No extra approval for ordinary audit |
-| Draft documentation or code | Yes, on a feature branch | Human review before merge |
-| Create a draft pull request | Yes, when requested as part of review workflow | Must remain unmerged |
+| Read repository files and metadata | Yes, within target repository and granted access | No extra approval for ordinary audit |
+| Research, plan, draft documentation or code | Yes | No extra approval for routine work |
+| Commit reversible changes | Feature branch only | No extra approval within target scope |
+| Create or update draft pull request | Yes | Must remain unmerged |
+| Run guarded repository audit | Yes; PR event or manual dispatch | Read-only workflow, `contents: read`, no secrets |
+| Run safe tests | Yes, if no external side effects or charges | Stop if cost or risk is unclear |
 | Merge to `main` | Prepare recommendation only | Explicit user approval |
-| Run local/free validation | Yes, if no external side effects or charges | Stop if cost or risk is unclear |
-| Enable GitHub Actions or schedules | Prepare configuration only | Separate explicit approval after cost/permission review |
-| Connect third-party services | Research and document only | Explicit approval and least-privilege setup |
-| Publish or schedule content | Prepare drafts only | Explicit approval for each publishing workflow |
-| Deploy or modify production | Prepare plan only | Explicit approval and rollback plan |
+| Deploy, host, or modify production | Prepare plan only | Explicit user approval and rollback plan |
+| Publish or schedule content | Prepare drafts only | Explicit user approval |
 | Spend money or paid credits | No | Not allowed under AED 0 |
-| Delete, overwrite, migrate data | Prepare a safe proposal only | Explicit approval and backup/rollback plan |
-| Send external messages | Draft only | Explicit approval before sending |
+| Create, change, or revoke permissions/secrets | Prepare a least-privilege proposal only | Explicit user approval |
+| Enable recurring schedules or unattended agents | Prepare configuration only | Explicit user approval after cost/permission review |
+| Connect third-party services | Research and document only | Explicit user approval and least-privilege setup |
+| Send external messages | Draft only | Explicit user approval before sending |
+| Delete, overwrite, or migrate important data | Prepare a safe proposal only | Explicit user approval and backup/rollback plan |
 
 ## Approval evidence
 

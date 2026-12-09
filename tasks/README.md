@@ -30,10 +30,16 @@ Every task needs an ID, title, objective, priority, owner, status, scope, exclus
 
 Priority does not override approval gates.
 
+## Task planner
+
+Run `python3 scripts/task_executor.py audit` to validate every task record and confirm the queue matches the records directory. Run `python3 scripts/task_executor.py plan TASK-001` to emit a deterministic plan.
+
+The planner is intentionally **plan-only**. It validates required metadata and emits bounded steps; it never executes commands from task text, modifies task files, calls external services, or performs side effects. Approval gates remain authoritative. The task planner uses only the Python standard library.
+
 ## Queue discipline
 
 - Keep tasks small enough to review independently.
 - Never mark work DONE without evidence.
 - A task that requires paid usage is BLOCKED under the current AED 0 policy.
 - Do not infer approval from silence, a prior unrelated approval, or a task status.
-- The initial queue is intentionally empty. Add tasks only when an objective is confirmed.
+- Add tasks only when an objective is confirmed.

@@ -8,9 +8,10 @@ The Command Centre is the governance and coordination layer for a zero-budget, g
 
 1. **Command layer** — task intake, priorities, scope, budgets, and approval decisions.
 2. **Specification layer** — documented roles, inputs, outputs, constraints, and escalation rules.
-3. **Execution layer** — repository work performed on feature branches and bounded GitHub Actions checks.
-4. **Verification layer** — read-only integrity checks, safe tests, review, and evidence capture.
-5. **Reporting layer** — daily summaries, decisions, risks, and next actions.
+3. **Execution-planning layer** — task-record validation and deterministic, plan-only work breakdown.
+4. **Execution layer** — permitted repository work performed on feature branches and bounded GitHub Actions checks.
+5. **Verification layer** — read-only integrity checks, safe tests, review, and evidence capture.
+6. **Reporting layer** — daily summaries, decisions, risks, and next actions.
 
 ## Trust boundaries
 
@@ -25,17 +26,20 @@ The Command Centre is the governance and coordination layer for a zero-budget, g
 
 The workflow is limited to `pull_request` events targeting `main` and manual `workflow_dispatch`.
 
-Five bounded roles execute in one job:
+Bounded roles execute in one job:
 
 1. **Chief of Staff** — reads the task queue and reports explicitly identified task records.
 2. **Repository Auditor** — checks required files and local Markdown links.
 3. **Policy Guardian** — checks budget, approval gates, and read-only workflow permissions.
 4. **Quality Reviewer** — checks required governance artefacts and Python syntax.
-5. **Reporting Analyst** — summarises actual findings in the ephemeral GitHub Actions job summary.
+5. **Task Planner** — validates task records and emits plan-only plans; never executes task text.
+6. **Reporting Analyst** — summarises actual findings in the ephemeral GitHub Actions job summary.
 
-The pipeline also runs offline unit tests. It uses the Python standard library, has a five-minute timeout, requests only `contents: read`, and makes no network calls or repository writes. It does not install packages, use secrets, merge, deploy, publish, or spend money.
+The pipeline also runs offline unit tests and the task queue audit. It uses the Python standard library, has a five-minute timeout, requests only `contents: read`, and makes no network calls or repository writes. It does not install packages, use secrets, merge, deploy, publish, or spend money.
 
-The latest recorded run passed the repository audit, all four checking agents, and the offline test suite. The reporting analyst generated the run summary. These checks are bounded and deterministic; they are not a security certification or a substitute for human review.
+## Task planning contract
+
+`scripts/task_executor.py audit` validates task metadata, lifecycle state, required sections, zero-budget ceiling, and exact consistency between queue IDs and `tasks/records/*.md`. The `plan` command emits a deterministic work breakdown for one valid record. It is explicitly plan-only: task text is never passed to a shell or interpreter and no task side effects are performed.
 
 ## Workflow
 

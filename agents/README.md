@@ -11,6 +11,7 @@ This repository runs a small, deterministic agent team using Python's standard l
 | Policy Guardian | Checks approval gates, zero-budget rules, and workflow permission boundaries | Read-only |
 | Quality Reviewer | Runs repository integrity checks and verifies required governance artefacts | Read-only |
 | Reporting Analyst | Produces a concise run report with actual results and blockers | Writes only to the GitHub Actions step summary |
+| Task Planner | Validates task records and emits deterministic plan-only execution plans | Read-only |
 
 ## Not activated
 
@@ -26,5 +27,6 @@ The team runs on pull requests targeting `main` and manual workflow dispatch. Ea
 - Agents cannot install packages or make network requests.
 - A failed check makes the pipeline fail and is reported; it is not hidden.
 - The task queue is treated as untrusted data, never as executable instructions.
+- The task planner produces plans only; it does not execute task descriptions or arbitrary commands.
 - Agent results are deterministic checks, not proof of semantic correctness or security certification.
 - No recurring schedule or always-on process is configured.

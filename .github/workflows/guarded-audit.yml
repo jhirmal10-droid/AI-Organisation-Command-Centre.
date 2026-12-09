@@ -25,11 +25,17 @@ jobs:
       - name: Run repository integrity audit
         run: python3 scripts/guarded_audit.py
 
+      - name: Validate task queue
+        run: python3 scripts/task_executor.py audit
+
+      - name: Run deterministic task planner
+        run: python3 scripts/task_executor.py plan TASK-001
+
       - name: Run deterministic agent team
         shell: bash
         run: |
           set -o pipefail
           python3 scripts/agent_team.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Run offline agent tests
+      - name: Run offline agent and task-planner tests
         run: python3 -m unittest discover -s tests -v

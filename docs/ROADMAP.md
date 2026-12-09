@@ -13,6 +13,8 @@
 - Define measurable acceptance criteria for each workstream.
 - Add lightweight validation only after confirming it has no cost or external side effects.
 - Test the daily report process manually.
+- [x] Define a manual task lifecycle, task template, and empty task queue.
+- [x] Document supervised orchestration, handoffs, and action approval matrix.
 
 ## Stage 2 — Controlled integrations
 

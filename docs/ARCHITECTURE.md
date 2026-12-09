@@ -16,38 +16,40 @@ The Command Centre is the governance and coordination layer for a zero-budget, g
 
 - GitHub is the source of truth for versioned plans and code in this repository.
 - The authorised scope does not extend to other repositories or connected accounts.
-- A written agent role is not an active autonomous agent.
-- A GitHub Actions workflow is not a persistent AI agent; it executes only on its declared events.
-- No external account is considered connected merely because its name appears in a plan.
-- Credentials must never be committed. The current audit workflow uses no secrets.
+- A GitHub Actions workflow is event-triggered automation, not a persistent AI agent.
+- Active agents are deterministic Python checks, not LLMs with independent reasoning or persistent memory.
+- Credentials must never be committed. The current pipeline uses no secrets.
 - External publishing, payments, deployments, account changes, destructive operations, and recurring unattended automation remain approval-gated.
 
-## Implemented guarded automation
+## Implemented guarded agent pipeline
 
-The guarded audit workflow is limited to `pull_request` events targeting `main` and manual `workflow_dispatch`.
+The workflow is limited to `pull_request` events targeting `main` and manual `workflow_dispatch`.
 
-- It requests only `contents: read`.
-- It uses a Python standard-library audit script.
-- It has a five-minute job timeout.
-- It has no schedule trigger, write token, secrets, deployment, or external API calls.
-- It checks required repository files and local Markdown links.
-- It does not modify repository data.
+Five bounded roles execute in one job:
 
-The workflow is proposed in the current feature branch. Its actual execution status must be verified in GitHub after the branch update; configuration alone is not evidence of a successful run.
+1. **Chief of Staff** — reads the task queue and reports explicitly identified task records.
+2. **Repository Auditor** — checks required files and local Markdown links.
+3. **Policy Guardian** — checks budget, approval gates, and read-only workflow permissions.
+4. **Quality Reviewer** — checks required governance artefacts and Python syntax.
+5. **Reporting Analyst** — summarises actual findings in the ephemeral GitHub Actions job summary.
+
+The pipeline also runs offline unit tests. It uses the Python standard library, has a five-minute timeout, requests only `contents: read`, and makes no network calls or repository writes. It does not install packages, use secrets, merge, deploy, publish, or spend money.
+
+The latest recorded run passed the repository audit, all four checking agents, and the offline test suite. The reporting analyst generated the run summary. These checks are bounded and deterministic; they are not a security certification or a substitute for human review.
 
 ## Workflow
 
-`Intake → Scope & budget check → Audit → Plan → Prepare on branch → Validate → Human review → Explicit approval at gated action → Report`
+`Intake → Scope & budget check → Audit → Plan → Prepare on branch → Agent checks → Tests → Human review → Explicit approval at gated action → Report`
 
 If approval is absent, stop before the gated action.
 
 ## Daily reporting
 
-Daily reports record completed work, evidence, pending reviews, blockers, risks, budget impact, and next actions. Do not fabricate activity for days with no work; record `No execution` instead. Reporting remains manual until a recurring schedule is separately approved and configured.
+Daily reports record completed work, evidence, pending reviews, blockers, risks, budget impact, and next actions. Do not fabricate activity for days with no work; record `No execution` instead. Recurring reporting is not enabled.
 
 ## Non-goals
 
-- No self-modifying agent.
+- No LLM-powered or self-modifying agent.
 - No always-on AI agent or background worker.
 - No scheduled daily workflow.
 - No unattended publishing.

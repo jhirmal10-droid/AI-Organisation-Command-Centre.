@@ -35,7 +35,7 @@ def section(text: str, name: str) -> str:
 def validate_record(path: Path) -> list[str]:
     errors: list[str] = []
     content = path.read_text(encoding="utf-8")
-    heading = re.match(r"^# (TASK-\d{3,}) — .+\s*$", content)
+    heading = re.match(r"(?m)^# (TASK-\d{3,}) — [^\n]+$", content)
     task_id = heading.group(1) if heading else None
     if not task_id:
         errors.append("heading must use '# TASK-NNN — Title'")

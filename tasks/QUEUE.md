@@ -4,7 +4,7 @@
 
 | ID | Task | Priority | Owner | Status | Budget | Evidence |
 |---|---|---|---|---|---|---|
-| TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1 |
+| TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; successful workflow run 48215818084 |
 
 ## Intake rule
 

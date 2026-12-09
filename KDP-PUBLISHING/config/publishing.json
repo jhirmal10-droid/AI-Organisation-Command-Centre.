@@ -1,0 +1,19 @@
+{
+  "project_name": "Zero-Budget KDP Publishing",
+  "primary_marketplace": "Amazon.com",
+  "currency": "USD",
+  "budget_limit": 0,
+  "allow_paid_tools": false,
+  "allow_paid_ai_credits": false,
+  "allow_paid_assets": false,
+  "allow_paid_advertising": false,
+  "publishing_mode": "prepare_only",
+  "require_human_publish_approval": true,
+  "default_trim_inches": [8.5, 11.0],
+  "default_interior": "black_ink_white_paper",
+  "default_bleed": false,
+  "default_page_count_target": 100,
+  "ai_content_disclosure_required_when_generated": true,
+  "unknown_asset_license_blocks_release": true,
+  "research_refresh_days": 30
+}

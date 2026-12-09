@@ -22,7 +22,7 @@ The runtime uses Python's standard library and Ollama's loopback HTTP API. It re
    ollama pull qwen2.5-coder:1.5b
    ```
 
-4. From a local clone of this repository, check the connection:
+4. From a local clone of this repository, check the connection and run a small real inference smoke test:
 
    ```bash
    python3 scripts/local_agent.py doctor --model qwen2.5-coder:1.5b

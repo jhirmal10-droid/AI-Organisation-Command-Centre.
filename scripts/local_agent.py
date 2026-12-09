@@ -28,8 +28,8 @@ def safe_path(value):
     if not isinstance(value, str) or "\\" in value:
         raise AgentError("Invalid generated path.")
     path = PurePosixPath(value)
-    if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
-        raise AgentError("Path traversal or absolute path blocked.")
+    if path.is_absolute() or any(part in ("", ".", "..") or part.startswith(".") for part in path.parts):
+        raise AgentError("Path traversal, hidden path, or absolute path blocked.")
     name = path.as_posix()
     if name in DENIED or name.startswith(".") or not (
         name == "README.md" or any(name.startswith(root) for root in ALLOWED)
@@ -37,6 +37,8 @@ def safe_path(value):
         raise AgentError("Generated path is outside the allowlist: " + name)
     if path.suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".db", ".sqlite"}:
         raise AgentError("Sensitive or binary file type blocked.")
+    if any(word in path.name.casefold() for word in ("secret", "credential", "token", "private_key")):
+        raise AgentError("Sensitive filename blocked.")
     return name
 
 def object_json(raw):
@@ -96,7 +98,11 @@ def repo_context():
             rel = path.relative_to(ROOT).as_posix()
             if any(x in {".git", ".venv", "__pycache__", "node_modules"} for x in path.parts):
                 continue
-            if rel in DENIED or path.stat().st_size > 50000:
+            if rel in DENIED or path.name.startswith(".") or path.stat().st_size > 50000:
+                continue
+            if path.suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".db", ".sqlite"}:
+                continue
+            if any(word in path.name.casefold() for word in ("secret", "credential", "token", "private_key")):
                 continue
             try:
                 text = path.read_text(encoding="utf-8")

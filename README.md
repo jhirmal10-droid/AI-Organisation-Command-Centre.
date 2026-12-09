@@ -30,6 +30,7 @@ This initial foundation does not install autonomous agents, connect external ser
 - `agents/README.md` — agent specification conventions.
 - `tasks/` — manual task queue, task template, and lifecycle.
 - `orchestration/` — supervised workflow, handoff contract, and approval matrix.
+- `dashboard/` — self-contained static command dashboard (manual snapshot; not live-connected).
 
 ## How to operate
 

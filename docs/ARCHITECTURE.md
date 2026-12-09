@@ -9,7 +9,7 @@ The Command Centre is the governance and coordination layer for a zero-budget, g
 1. **Command layer** — task intake, priorities, scope, budgets, and approval decisions.
 2. **Specification layer** — documented roles, inputs, outputs, constraints, and escalation rules.
 3. **Execution-planning layer** — deterministic task-record validation plus optional LLM task planning.
-4. **LLM development layer** — local Ollama code generation and review, invoked on demand from the user's Mac.
+4. **Adaptive LLM development layer** — hardware detection selects deterministic-only, light, balanced, performance, or high-performance operation; local Ollama code generation and review are optional.
 5. **Execution layer** — permitted repository work performed on feature branches and bounded GitHub Actions checks.
 6. **Verification layer** — static validation, read-only integrity checks, tests, review, and evidence capture.
 7. **Reporting layer** — daily summaries, decisions, risks, and next actions.
@@ -47,13 +47,13 @@ The pipeline also runs offline unit tests and the task queue audit. It uses the 
 3. Static QA parses generated Python using AST; it does not execute generated code.
 4. Reviewer inspects the proposal and static validation results.
 
-The runtime connects to Ollama over loopback HTTP only. It uses no hosted API key, paid credits, GitHub secret, or remote model endpoint. Proposals and reports are stored under `~/.ai-organisation-command-centre/proposals/`; the repository working tree is not changed. A human must inspect and apply accepted changes, after which GitHub Actions runs the actual project tests.
+The runtime profiles RAM, CPU cores, OS, and architecture, then selects an installed model from conservative hardware tiers. Under 4 GB RAM it recommends deterministic-only operation; 4–7.9 GB gets a 0.5B model, 8–15.9 GB gets a 1.5B model, 16–31.9 GB gets a 3B model, and 32 GB or more gets a 7B model. These are starting points, not performance guarantees. It connects to Ollama over loopback HTTP only and uses no hosted API key, paid credits, GitHub secret, or remote model endpoint. Proposals and reports are stored under `~/.ai-organisation-command-centre/proposals/`; the repository working tree is not changed. A human must inspect and apply accepted changes, after which GitHub Actions runs the actual project tests.
 
-This is an on-demand local workflow, not a persistent worker. The local runtime has not been smoke-tested against a model on the user's Mac until Ollama and the model are installed there. A 2015 Intel MacBook Pro with 8 GB RAM may run a 1.5B model slowly.
+This is an on-demand local workflow, not a persistent worker. The local runtime has not been smoke-tested against a model on the user's Mac until Ollama and the model are installed there. Older or unsupported computers remain usable in deterministic-only mode.
 
 ## Task planning contract
 
-`scripts/task_executor.py audit` validates task metadata, lifecycle state, required sections, zero-budget ceiling, and exact consistency between queue IDs and `tasks/records/*.md`. The `plan` command emits a deterministic work breakdown for one valid record. Task text is never passed to a shell or interpreter.
+`scripts/hardware_profile.py` detects device resources and recommends a conservative local model without downloading it. `scripts/task_executor.py audit` validates task metadata, lifecycle state, required sections, zero-budget ceiling, and exact consistency between queue IDs and `tasks/records/*.md`. The `plan` command emits a deterministic work breakdown for one valid record. Task text is never passed to a shell or interpreter.
 
 ## Workflow
 

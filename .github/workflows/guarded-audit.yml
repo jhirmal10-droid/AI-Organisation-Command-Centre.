@@ -31,6 +31,9 @@ jobs:
       - name: Run deterministic task planner
         run: python3 scripts/task_executor.py plan TASK-001
 
+      - name: Compile local LLM runtime (no model call)
+        run: python3 -m py_compile scripts/local_agent.py
+
       - name: Run deterministic agent team
         shell: bash
         run: |

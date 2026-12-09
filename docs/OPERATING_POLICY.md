@@ -17,7 +17,8 @@ Without asking for each routine action, work may proceed to:
 - create draft pull requests and update their descriptions;
 - run read-only checks and safe tests with no paid usage or external side effects;
 - fix routine, reversible issues on a feature branch;
-- retry bounded, non-destructive validation after diagnosing a failure.
+- retry bounded, non-destructive validation after diagnosing a failure;
+- run the approved deterministic GitHub Actions agent pipeline on pull requests targeting `main` and manual dispatch.
 
 Every change must be scoped, reviewable, and verified. Preserve existing data and history. Do not force-push or rewrite history as routine maintenance.
 
@@ -32,7 +33,7 @@ Approval must identify the exact action and scope before:
 - creating, changing, or revoking account permissions, tokens, or secrets;
 - sending emails, messages, or other communications to third parties;
 - deleting, overwriting, migrating, or irreversibly changing important data;
-- enabling recurring schedules, unattended agents, or background automation beyond the read-only event-triggered audit defined in this repository.
+- enabling recurring schedules, always-on AI workers, or background automation beyond the approved deterministic event-triggered agent pipeline.
 
 A general request to build or improve the organisation is not blanket approval for these gated actions. Approval for one action does not authorise adjacent actions.
 
@@ -66,7 +67,7 @@ A general request to build or improve the organisation is not blanket approval f
 
 Every agent specification must define its purpose, allowed inputs, allowed actions, prohibited actions, output format, verification method, escalation conditions, and approval gates.
 
-A documented role is not a running agent. No role may self-authorise gated actions or expand its own permissions. Background execution is permitted only after its runtime, permissions, costs, monitoring, and rollback plan are separately reviewed and authorised.
+A documented role is not a running agent. Active deterministic agents may perform only their documented read-only checks and write only to the ephemeral job summary. No role may self-authorise gated actions or expand its own permissions. Persistent LLM agents and broader background execution require a separate runtime, permission, cost, monitoring, and rollback review.
 
 ## Incident handling
 

@@ -1,12 +1,14 @@
 """Offline tests for the deterministic agent team."""
 
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("agent_team", ROOT / "scripts" / "agent_team.py")
 AGENTS = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = AGENTS
 SPEC.loader.exec_module(AGENTS)
 
 

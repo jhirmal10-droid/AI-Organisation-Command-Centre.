@@ -1,30 +1,29 @@
 # Agent Role Catalogue
 
-These are proposed role specifications, not activated background agents.
+The team is divided into executable repository agents and documented specialist roles. "Executable" here means deterministic Python checks run in GitHub Actions; it does not mean an LLM with independent reasoning or persistent memory.
+
+## Active in the guarded repository pipeline
 
 | Role | Responsibility | Permitted output | Boundary |
 |---|---|---|---|
-| Chief of Staff | Break objectives into scoped tasks and priorities | Plans, task briefs, status summaries | Cannot approve its own gated actions |
-| Repository Auditor | Inspect repository structure, history, and configuration | Evidence-based audit reports | Read-only unless a change is separately approved |
-| Research Analyst | Gather and compare relevant information | Cited research and options | Must label uncertainty and source dates |
-| Builder | Prepare code or documentation changes | Feature-branch commits and draft PRs | No merge, deployment, or production changes |
-| Quality Reviewer | Check acceptance criteria, security, and consistency | Findings and test results | Must not conceal failed checks |
-| Reporting Analyst | Compile daily activity and blockers | Daily report draft | No invented activity or unsupported metrics |
-| Content Producer | Prepare original scripts and media plans | Draft content and production assets | No publishing or paid generation without approval |
+| Chief of Staff | Read task queue and report accepted task records | Queue status and missing-field findings | Read-only; cannot invent or accept tasks |
+| Repository Auditor | Check required files and local Markdown links | Audit findings | Read-only |
+| Policy Guardian | Check AED 0, approval gates, and workflow permission boundaries | Policy compliance findings | Read-only; cannot change policy |
+| Quality Reviewer | Check required artefacts and Python syntax | Validation findings | Read-only; cannot suppress failures |
+| Reporting Analyst | Summarise results from actual agent outputs | GitHub Actions job summary | Writes only to the ephemeral job summary |
+
+## Documented but not activated
+
+| Role | Why not active |
+|---|---|
+| Research Analyst | General web research is not needed for the current repository integrity pipeline and would require source/citation handling |
+| Builder | Code changes are currently prepared by the human-supervised ChatGPT workflow on a feature branch; no self-modifying agent is enabled |
+| Content Producer | Publishing and media production are outside this repository's current engineering pipeline |
 
 ## Required specification fields
 
-Each role must document:
-- Objective and owner.
-- Inputs and data classification.
-- Allowed tools and actions.
-- Prohibited actions.
-- Output contract.
-- Verification and evidence requirements.
-- Failure and escalation behaviour.
-- Human approval gates.
-- Cost constraints.
+Every future agent must define its objective, owner, inputs, data classification, allowed tools/actions, prohibited actions, output contract, verification, failure handling, escalation, approval gates, and budget ceiling.
 
-## Activation rule
+## Activation and safety
 
-A role becomes operational only after its tools, permissions, budget, test plan, and approval boundaries have been reviewed and explicitly authorised. Listing a role here does not grant access or permission.
+Active deterministic agents run only on pull requests targeting `main` or manual dispatch. They use Python's standard library, no secrets, no network, and `contents: read` only. The agent team cannot merge, deploy, publish, spend, change permissions/secrets, send messages, or delete data. No recurring schedule or always-on worker is configured.

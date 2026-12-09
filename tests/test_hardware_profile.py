@@ -11,6 +11,12 @@ sys.modules[SPEC.name] = HW
 SPEC.loader.exec_module(HW)
 
 class HardwareProfileTests(unittest.TestCase):
+    def test_linux_ram_detection_parses_meminfo(self):
+        from unittest.mock import patch
+        with patch("hardware_profile.platform.system", return_value="Linux"), \\
+             patch("hardware_profile.Path.read_text", return_value="MemTotal: 16384000 kB"):
+            self.assertEqual(HW.memory_gib(), 15.6)
+
     def test_older_low_memory_machine_uses_deterministic_mode(self):
         profile = {"tier": "minimal", "ram_gib": 3.5}
         self.assertEqual(HW.recommend_models(profile), [])

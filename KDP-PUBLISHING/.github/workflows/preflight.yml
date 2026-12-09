@@ -1,0 +1,28 @@
+name: KDP publishing preflight
+
+on:
+  push:
+    paths:
+      - "KDP-PUBLISHING/**"
+  pull_request:
+    paths:
+      - "KDP-PUBLISHING/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile KDP-PUBLISHING/scripts/*.py
+      - name: Run royalty calculator smoke test
+        run: python KDP-PUBLISHING/scripts/royalty_calculator.py --pages 100 --trim large --price 9.99
+      - name: Run metadata and rights preflight
+        run: python KDP-PUBLISHING/scripts/book_preflight.py --spec KDP-PUBLISHING/examples/book-spec.example.json

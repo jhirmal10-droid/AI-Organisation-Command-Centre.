@@ -1,0 +1,44 @@
+name: Guarded Agent Team
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guarded-agent-team-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guarded-agent-team:
+    name: Run bounded repository agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Run repository integrity audit
+        run: python3 scripts/guarded_audit.py
+
+      - name: Validate task queue
+        run: python3 scripts/task_executor.py audit
+
+      - name: Run deterministic task planner
+        run: python3 scripts/task_executor.py plan TASK-001
+
+      - name: Compile local LLM runtime (no model call)
+        run: python3 -m py_compile scripts/local_agent.py
+
+      - name: Run deterministic agent team
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/agent_team.py --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run offline agent and task-planner tests
+        run: python3 -m unittest discover -s tests -v

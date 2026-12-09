@@ -27,14 +27,14 @@ Stop and request approval before:
 4. publishing or scheduling public content;
 5. changing account permissions, tokens, or secrets;
 6. sending external messages;
-7. deleting, overwriting, migrating, or irreversibly changing important data;
+7. destructive actions, including deleting, overwriting, migrating, or irreversibly changing important data;
 8. enabling recurring schedules, always-on agents, or new background automation.
 
 Approval must name the specific action. It does not carry over to adjacent actions.
 
 ## Current automation boundary
 
-The initial guarded automation is a read-only GitHub Actions audit:
+The guarded agent team is a read-only GitHub Actions pipeline:
 
 - triggers: pull requests targeting `main`, or manual `workflow_dispatch`;
 - permissions: `contents: read` only;
@@ -44,7 +44,7 @@ The initial guarded automation is a read-only GitHub Actions audit:
 - schedule: none;
 - writes, deployment, publishing, and external API calls: none.
 
-The workflow is a repository check, not an AI agent. It does not make decisions, edit files, or run continuously.
+The agents are deterministic repository checks, not LLMs or persistent workers. They do not make code changes or operate continuously.
 
 ## Reporting and escalation
 

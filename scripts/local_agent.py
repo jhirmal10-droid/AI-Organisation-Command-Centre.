@@ -244,7 +244,18 @@ def main():
         if not any(x == args.model or x.startswith(args.model + ":") for x in models):
             print("Install with: ollama pull " + args.model)
             return 1
-        print("Local LLM connection: READY")
+        try:
+            smoke = object_json(ollama(args.model, [
+                {"role": "system", "content": "Return JSON only."},
+                {"role": "user", "content": "Return exactly a JSON object with status set to ok."}
+            ]))
+        except AgentError as exc:
+            print("Model inference failed: " + str(exc), file=sys.stderr)
+            return 2
+        if smoke.get("status") != "ok":
+            print("Model smoke test returned an unexpected response.", file=sys.stderr)
+            return 1
+        print("Local LLM connection and inference: READY")
         return 0
     try:
         task = task_text(args.task_id)

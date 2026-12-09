@@ -50,4 +50,4 @@ Hardware profiling and automatic installed-model selection implemented. Actual i
 ## Evidence
 - Feature branch: feat/level-4-command-centre-foundation
 - Pull request: https://github.com/jhirmal10-droid/AI-Organisation-Command-Centre./pull/1
-- CI evidence: pending.
+- CI evidence: successful workflow run 48221243913; all 25 offline tests passed.

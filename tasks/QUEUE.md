@@ -5,7 +5,7 @@
 | ID | Task | Priority | Owner | Status | Budget | Evidence |
 |---|---|---|---|---|---|---|
 | TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; successful workflow run 48216053891 |
-| TASK-002 | Connect supervised local LLM planning, coding, and review | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; local offline tests passed; CI pending |
+| TASK-002 | Connect supervised local LLM planning, coding, and review | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; workflow run 48219954586 passed; 15 offline tests |
 
 ## Intake rule
 

@@ -1,49 +1,55 @@
 # AI-Organisation-Command-Centre.
 
-A zero-budget, human-supervised command centre for planning, coordinating, auditing, and reporting AI-assisted work.
+A zero-budget, guarded-autonomy command centre for planning, coordinating, auditing, and reporting AI-assisted work.
 
 ## Operating commitments
 
+- **Autonomy:** Guarded mode is authorised for this repository only.
 - **Budget:** AED 0. No paid APIs, credits, subscriptions, or external services are assumed.
-- **Control:** Human approval is required before publishing, spending, deploying, changing permissions, or taking irreversible actions.
-- **Safety:** No secrets, access tokens, passwords, or personal data belong in this repository.
-- **Change management:** Work is prepared on feature branches and reviewed before merge. The `main` branch is the stable baseline.
-- **Reporting:** Maintain a daily status report using the template in [reports/DAILY_REPORT_TEMPLATE.md](reports/DAILY_REPORT_TEMPLATE.md).
-- **Evidence:** Report only actions that were actually completed and verified. Mark assumptions and blockers explicitly.
+- **Independent work:** Audit, research, documentation, code changes on feature branches, safe tests, routine reversible fixes, and draft pull requests may proceed without repeated approval.
+- **Approval gates:** Explicit approval is required before merging, deployment, spending, publishing, changing permissions or secrets, sending external messages, or destructive actions.
+- **Safety:** No secrets, access tokens, passwords, or private personal data belong in this repository.
+- **Change management:** Preserve the `main` baseline. Prepare reviewable changes on feature branches.
+- **Reporting:** Maintain evidence-based daily reports. Never claim work, tests, schedules, or agents ran without evidence.
 
-## Initial scope
+## Current implementation
 
-1. Repository and workflow governance.
-2. Agent role catalogue and human approval gates.
-3. Daily reporting and operational review.
-4. A staged roadmap for future, separately approved automation.
-
-This initial foundation does not install autonomous agents, connect external services, schedule jobs, deploy software, or publish content.
+- A read-only guarded repository audit runs on pull requests to `main` and can be started manually with GitHub Actions.
+- The audit uses Python's standard library, has a five-minute timeout, and requests only `contents: read`.
+- The workflow does not use secrets, paid APIs, external services, or scheduled triggers.
+- Daily reports remain manually prepared; recurring reporting has not been enabled.
+- Agent roles remain documented roles, not continuously running background agents.
 
 ## Repository map
 
 - `docs/ARCHITECTURE.md` — system boundaries and operating model.
 - `docs/OPERATING_POLICY.md` — permissions, approvals, and safety rules.
+- `docs/AUTONOMY_POLICY.md` — guarded autonomy scope and action boundaries.
 - `docs/AGENT_CATALOG.md` — proposed agent roles and their limits.
 - `docs/ROADMAP.md` — staged implementation plan.
-- `reports/DAILY_REPORT_TEMPLATE.md` — daily reporting format.
-- `agents/README.md` — agent specification conventions.
-- `tasks/` — manual task queue, task template, and lifecycle.
+- `reports/` — daily reporting format and verified reports.
+- `agents/` — agent specification conventions.
+- `tasks/` — task queue, task template, and lifecycle.
 - `orchestration/` — supervised workflow, handoff contract, and approval matrix.
-- `dashboard/` — self-contained static command dashboard (manual snapshot; not live-connected).
+- `scripts/guarded_audit.py` — dependency-free repository integrity checks.
+- `.github/workflows/guarded-audit.yml` — read-only pull-request/manual audit workflow.
+- `dashboard/` — self-contained static dashboard (manual snapshot; not live-connected).
 
-## How to operate
+## Operating workflow
 
-1. Start each task with a written objective, scope, budget, and success criteria.
-2. Audit the relevant repository or system before proposing changes.
-3. Prepare changes on a separate branch.
-4. Validate the changes and present a review summary.
-5. Obtain explicit approval before merge or any external side effect.
-6. Record outcomes and blockers in the daily report.
+1. Capture a bounded objective, scope, budget, and acceptance criteria.
+2. Audit the relevant repository state before editing.
+3. Perform permitted work on a feature branch.
+4. Run available validation and preserve evidence.
+5. Prepare a draft pull request for review.
+6. Stop at approval gates.
+7. Record verified outcomes, blockers, and next steps.
 
 ## Current status
 
-**Foundation:** Prepared for review on a feature branch.  
-**Automation:** Not enabled.  
+**Autonomy policy:** Guarded, repository-only.  
+**Audit workflow:** Implemented in this branch; requires GitHub Actions execution to validate in GitHub.  
+**Scheduled reporting:** Not enabled.  
+**Agent runtime:** Not implemented; role catalogue is specifications only.  
 **Publishing/deployment:** Not enabled.  
-**Secrets or paid services:** None required.
+**Budget:** AED 0.

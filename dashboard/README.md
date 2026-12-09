@@ -4,7 +4,7 @@ This is a self-contained static HTML dashboard for the AI Organisation Command C
 
 ## Open locally
 
-Open \`index.html\` in a modern browser. It has no build step, package manager, external library, analytics, API calls, or server requirement.
+Open `index.html` in a modern browser. It has no build step, package manager, external library, analytics, API calls, or server requirement.
 
 ## Current data model
 
@@ -13,7 +13,7 @@ The page is a **manual snapshot** of the repository's recorded state. It is not 
 ## Safety and limitations
 
 - The dashboard does not execute agents or workflows.
-- The task queue is documented in \`../tasks/QUEUE.md\`.
+- The task queue is documented in `../tasks/QUEUE.md`.
 - The report copy button copies the displayed report text; it does not submit or publish anything.
-- Links to repository documents assume the dashboard is served from the repository's \`dashboard/\` directory.
+- Links to repository documents assume the dashboard is served from the repository's `dashboard/` directory.
 - No GitHub Pages deployment or publishing is configured. Hosting requires a separate review and explicit approval.

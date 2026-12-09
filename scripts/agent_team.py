@@ -21,7 +21,7 @@ REQUIRED = (
     "docs/ARCHITECTURE.md", "docs/LOCAL_LLM_RUNTIME.md",
     "orchestration/WORKFLOW.md", "orchestration/APPROVAL_MATRIX.md",
     "tasks/QUEUE.md", "reports/DAILY_REPORT_TEMPLATE.md",
-    "scripts/guarded_audit.py", "scripts/local_agent.py",
+    "scripts/guarded_audit.py", "scripts/local_agent.py", "scripts/hardware_profile.py",
 )
 
 
@@ -87,7 +87,7 @@ def quality_reviewer() -> Finding:
     if missing:
         return Finding("Quality Reviewer", "FAIL", "Missing required artefacts: " + ", ".join(missing))
     try:
-        for name in ("guarded_audit.py", "agent_team.py", "local_agent.py"):
+        for name in ("guarded_audit.py", "agent_team.py", "local_agent.py", "hardware_profile.py"):
             compile((ROOT / "scripts" / name).read_text(encoding="utf-8"), name, "exec")
     except SyntaxError as exc:
         return Finding("Quality Reviewer", "FAIL", f"Python syntax error: {exc}")

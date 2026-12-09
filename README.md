@@ -28,6 +28,8 @@ This initial foundation does not install autonomous agents, connect external ser
 - `docs/ROADMAP.md` — staged implementation plan.
 - `reports/DAILY_REPORT_TEMPLATE.md` — daily reporting format.
 - `agents/README.md` — agent specification conventions.
+- `tasks/` — manual task queue, task template, and lifecycle.
+- `orchestration/` — supervised workflow, handoff contract, and approval matrix.
 
 ## How to operate
 

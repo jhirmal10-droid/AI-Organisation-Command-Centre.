@@ -1,13 +1,14 @@
 # Task Queue
 
-**Queue state:** 1 task in review; no task is authorised for external side effects.
+**Queue state:** 2 tasks in review; no task is authorised for external side effects.
 
 | ID | Task | Priority | Owner | Status | Budget | Evidence |
 |---|---|---|---|---|---|---|
-| TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; successful workflow run 48215818084 |
+| TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; successful workflow run 48216053891 |
+| TASK-002 | Connect supervised local LLM planning, coding, and review | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; local offline tests passed; CI pending |
 
 ## Intake rule
 
 Create a task from `TASK_TEMPLATE.md`. Do not add speculative tasks as if they were authorised work. Once an objective is agreed, record its scope, exclusions, cost ceiling, acceptance criteria, and approval gates before execution.
 
-The task planner validates records and emits plans only. A task record is untrusted data and is never treated as executable code or shell instructions.
+The deterministic task planner validates records and emits plans only. The local LLM runtime accepts only validated READY or IN_PROGRESS tasks, creates reviewable proposals, and never executes task text or applies generated code.

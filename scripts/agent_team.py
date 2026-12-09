@@ -18,9 +18,10 @@ WORKFLOW = ROOT / ".github" / "workflows" / "guarded-audit.yml"
 REQUIRED = (
     "README.md", "agents/README.md", "docs/AGENT_CATALOG.md",
     "docs/AUTONOMY_POLICY.md", "docs/OPERATING_POLICY.md",
-    "docs/ARCHITECTURE.md", "orchestration/WORKFLOW.md",
-    "orchestration/APPROVAL_MATRIX.md", "tasks/QUEUE.md",
-    "reports/DAILY_REPORT_TEMPLATE.md", "scripts/guarded_audit.py",
+    "docs/ARCHITECTURE.md", "docs/LOCAL_LLM_RUNTIME.md",
+    "orchestration/WORKFLOW.md", "orchestration/APPROVAL_MATRIX.md",
+    "tasks/QUEUE.md", "reports/DAILY_REPORT_TEMPLATE.md",
+    "scripts/guarded_audit.py", "scripts/local_agent.py",
 )
 
 
@@ -86,8 +87,8 @@ def quality_reviewer() -> Finding:
     if missing:
         return Finding("Quality Reviewer", "FAIL", "Missing required artefacts: " + ", ".join(missing))
     try:
-        compile((ROOT / "scripts" / "guarded_audit.py").read_text(encoding="utf-8"), "guarded_audit.py", "exec")
-        compile(Path(__file__).read_text(encoding="utf-8"), "agent_team.py", "exec")
+        for name in ("guarded_audit.py", "agent_team.py", "local_agent.py"):
+            compile((ROOT / "scripts" / name).read_text(encoding="utf-8"), name, "exec")
     except SyntaxError as exc:
         return Finding("Quality Reviewer", "FAIL", f"Python syntax error: {exc}")
     return Finding("Quality Reviewer", "PASS", f"All {len(REQUIRED)} required governance and automation artefacts exist; Python sources compile.")
@@ -105,7 +106,7 @@ def reporting_analyst(findings: list[Finding]) -> str:
     for item in findings:
         detail = item.detail.replace("|", "\\|").replace("\n", " ")
         lines.append(f"| {item.agent} | {item.status} | {detail} |")
-    lines += ["", "These are deterministic repository checks, not LLM workers. They did not edit repository files, use secrets, access external services, merge, deploy, publish, or spend money."]
+    lines += ["", "These are deterministic GitHub repository checks, not LLM workers. Optional local LLM roles run separately through Ollama and do not change the repository working tree."]
     return "\n".join(lines)
 
 

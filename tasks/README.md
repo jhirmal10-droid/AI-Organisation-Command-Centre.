@@ -30,11 +30,13 @@ Every task needs an ID, title, objective, priority, owner, status, scope, exclus
 
 Priority does not override approval gates.
 
-## Task planner
+## Deterministic task planner
 
-Run `python3 scripts/task_executor.py audit` to validate every task record and confirm the queue matches the records directory. Run `python3 scripts/task_executor.py plan TASK-001` to emit a deterministic plan.
+Run `python3 scripts/task_executor.py audit` to validate every task record and confirm the queue matches the records directory. Run `python3 scripts/task_executor.py plan TASK-001` to emit a deterministic work breakdown. It does not execute task text or perform side effects.
 
-The planner is intentionally **plan-only**. It validates required metadata and emits bounded steps; it never executes commands from task text, modifies task files, calls external services, or performs side effects. Approval gates remain authoritative. The task planner uses only the Python standard library.
+## Local LLM workflow
+
+See [docs/LOCAL_LLM_RUNTIME.md](../docs/LOCAL_LLM_RUNTIME.md). The local Ollama runtime accepts only validated READY or IN_PROGRESS task records. It creates a plan, generates code proposals, statically parses proposed Python, and requests an LLM review. It never applies proposals or executes generated code. Human review is required before changes are copied into the working tree.
 
 ## Queue discipline
 

@@ -1,34 +1,57 @@
 # Operating Policy
 
+## Autonomy scope
+
+- Operating mode: **Guarded autonomy**.
+- Authorised scope: repository `jhirmal10-droid/AI-Organisation-Command-Centre.` only.
+- Budget ceiling: **AED 0**.
+- This policy authorises routine, low-risk, reversible work within the target repository. It does not grant access to other repositories, accounts, or external services.
+
+## Independent actions allowed
+
+Without asking for each routine action, work may proceed to:
+
+- inspect repository files, branches, commits, pull requests, and workflow results within granted access;
+- research and prepare plans, task briefs, documentation, and reports;
+- create or update code and documentation on feature branches;
+- create draft pull requests and update their descriptions;
+- run read-only checks and safe tests with no paid usage or external side effects;
+- fix routine, reversible issues on a feature branch;
+- retry bounded, non-destructive validation after diagnosing a failure.
+
+Every change must be scoped, reviewable, and verified. Preserve existing data and history. Do not force-push or rewrite history as routine maintenance.
+
+## Mandatory explicit approval gates
+
+Approval must identify the exact action and scope before:
+
+- merging any pull request into `main`;
+- deploying, hosting, or modifying a live service;
+- spending money, starting paid trials, or consuming paid AI credits;
+- publishing or scheduling public content;
+- creating, changing, or revoking account permissions, tokens, or secrets;
+- sending emails, messages, or other communications to third parties;
+- deleting, overwriting, migrating, or irreversibly changing important data;
+- enabling recurring schedules, unattended agents, or background automation beyond the read-only event-triggered audit defined in this repository.
+
+A general request to build or improve the organisation is not blanket approval for these gated actions. Approval for one action does not authorise adjacent actions.
+
 ## Budget policy
 
 - Approved operating budget: **AED 0**.
 - Do not start a paid trial, subscribe, purchase credits, or incur usage charges.
-- Prefer local, built-in, open-source, or genuinely free-tier tools.
-- A free tier must be checked for limits and possible overage charges before use.
+- Prefer built-in, local, open-source, or genuinely free-tier tools.
+- Check free-tier limits and possible overage charges before use.
 - If a task cannot be completed at AED 0, stop and report the limitation.
-
-## Approval gates
-
-Explicit approval in the conversation is required before:
-- merging a pull request into `main`;
-- publishing or scheduling public content;
-- deploying or changing a live service;
-- spending money or consuming paid credits;
-- creating, changing, or revoking account permissions;
-- sending messages to third parties;
-- deleting, overwriting, or migrating user data;
-- enabling unattended or recurring automation.
-
-A general request to build the system is not blanket approval for these actions.
 
 ## Repository change policy
 
 - Audit before editing.
-- Preserve existing files and history unless a change is specifically approved.
+- Preserve the existing `main` baseline.
 - Use a feature branch for proposed changes.
 - Keep changes small and reviewable.
 - Validate before requesting review.
+- Keep pull requests in draft until ready for human review.
 - Never force-push or rewrite history as part of routine work.
 
 ## Data and secrets
@@ -37,16 +60,18 @@ A general request to build the system is not blanket approval for these actions.
 - Use synthetic examples in documentation.
 - Collect the minimum data necessary.
 - Do not copy private user data into reports or logs.
+- Workflows must request the minimum permissions needed and must not print secrets.
 
 ## Agent conduct
 
 Every agent specification must define its purpose, allowed inputs, allowed actions, prohibited actions, output format, verification method, escalation conditions, and approval gates.
 
-Agents may prepare recommendations and draft changes. They may not cross an approval gate without explicit authorisation.
+A documented role is not a running agent. No role may self-authorise gated actions or expand its own permissions. Background execution is permitted only after its runtime, permissions, costs, monitoring, and rollback plan are separately reviewed and authorised.
 
 ## Incident handling
 
 If a secret is exposed, an unexpected charge is detected, data is changed unexpectedly, or an agent acts outside scope:
+
 1. Stop the affected workflow.
 2. Do not attempt destructive remediation without approval.
 3. Preserve relevant evidence while avoiding further exposure.

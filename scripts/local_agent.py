@@ -10,10 +10,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
+from hardware_profile import detect_profile, recommend_models, resolve_model
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / "tasks" / "records"
-DEFAULT_MODEL = "qwen2.5-coder:1.5b"
+DEFAULT_MODEL = "auto"
 ALLOWED = ("scripts/", "tests/", "agents/", "docs/")
 DENIED = {"scripts/local_agent.py", "docs/AUTONOMY_POLICY.md", "docs/OPERATING_POLICY.md"}
 
@@ -49,6 +50,34 @@ def object_json(raw):
     if not isinstance(value, dict):
         raise AgentError("Model response must be a JSON object.")
     return value
+
+def installed_models():
+    host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    try:
+        with urllib.request.urlopen(host + "/api/tags", timeout=10) as response:
+            return [x.get("name", "") for x in json.load(response).get("models", [])]
+    except Exception as exc:
+        raise AgentError("Ollama unavailable: " + str(exc))
+
+def choose_model(requested):
+    profile = detect_profile()
+    try:
+        available = installed_models()
+    except AgentError:
+        raise
+    selected = resolve_model(requested, available, profile)
+    if selected:
+        return selected
+    options = recommend_models(profile)
+    if requested != "auto":
+        raise AgentError("Requested model is not installed: " + requested)
+    if not options:
+        raise AgentError("This machine is below the local LLM memory threshold. Use deterministic mode.")
+    raise AgentError(
+        "No compatible recommended model is installed. Hardware tier: " + profile["tier"]
+        + ". Install one of: " + ", ".join("ollama pull " + x for x in options)
+        + ". Deterministic mode remains available."
+    )
 
 def ollama(model, messages):
     host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
@@ -235,17 +264,17 @@ def main():
             print("Remote Ollama hosts are blocked.", file=sys.stderr)
             return 2
         try:
-            with urllib.request.urlopen(host + "/api/tags", timeout=10) as response:
-                models = [x.get("name", "") for x in json.load(response).get("models", [])]
-        except Exception as exc:
-            print("Ollama unavailable: " + str(exc), file=sys.stderr)
-            return 2
-        print("Installed models:", ", ".join(models) if models else "none")
-        if not any(x == args.model or x.startswith(args.model + ":") for x in models):
-            print("Install with: ollama pull " + args.model)
+            profile = detect_profile()
+            models = installed_models()
+            print("Hardware profile:", json.dumps(profile))
+            print("Installed models:", ", ".join(models) if models else "none")
+            model = choose_model(args.model)
+        except AgentError as exc:
+            print("Local LLM not ready: " + str(exc), file=sys.stderr)
             return 1
+        print("Selected model:", model)
         try:
-            smoke = object_json(ollama(args.model, [
+            smoke = object_json(ollama(model, [
                 {"role": "system", "content": "Return JSON only."},
                 {"role": "user", "content": "Return exactly a JSON object with status set to ok."}
             ]))
@@ -258,18 +287,21 @@ def main():
         print("Local LLM connection and inference: READY")
         return 0
     try:
+        model = choose_model(args.model)
+        print("Adaptive hardware profile:", json.dumps(detect_profile()))
+        print("Selected model:", model)
         task = task_text(args.task_id)
         context = repo_context()
         print("[1/5] Task validated")
         print("[2/5] LLM planner")
-        plan = plan_task(task, context, args.model)
+        plan = plan_task(task, context, model)
         print("[3/5] LLM code builder")
-        proposal = build_code(task, plan, context, args.model)
+        proposal = build_code(task, plan, context, model)
         print("[4/5] Static Python syntax checks (generated code is not executed)")
         checks = static_review(proposal["files"])
         print("[5/5] LLM reviewer")
-        review = review_code(task, proposal, checks, args.model)
-        output = save_result(args.task_id, args.model, plan, proposal, checks, review)
+        review = review_code(task, proposal, checks, model)
+        output = save_result(args.task_id, model, plan, proposal, checks, review)
         print("Working tree unchanged. Report:", output / "REPORT.md")
         print("Proposed files:", output / "proposed")
         return 0 if review["verdict"] == "PASS" and all(x["status"] == "STATIC_PASS" for x in checks) else 1

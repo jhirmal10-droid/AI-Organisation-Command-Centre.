@@ -18,15 +18,15 @@ A zero-budget, guarded-autonomy command centre for planning, coordinating, audit
 - Six deterministic governance agents run in GitHub Actions: Chief of Staff, Repository Auditor, Policy Guardian, Quality Reviewer, Task Planner, and Reporting Analyst.
 - The GitHub Actions pipeline uses Python's standard library, no secrets, no network calls, and `contents: read` only.
 - The pipeline runs repository integrity checks, task validation, and offline unit tests, then writes findings to the ephemeral Actions job summary.
-- An optional local Ollama runtime adds LLM Task Planner, Code Builder, and Reviewer passes. It is on-demand and runs on the user's Mac, not in GitHub Actions.
-- The local runtime uses no API key or paid inference. It writes reviewable proposals outside the repository and never applies generated code automatically.
+- An optional hardware-adaptive local Ollama runtime adds LLM Task Planner, Code Builder, and Reviewer passes. It profiles OS, architecture, CPU cores, and RAM, and chooses a conservative installed model. It is on-demand and runs on the user's computer, not in GitHub Actions.
+- The local runtime uses no API key or paid inference. It supports deterministic-only operation on low-memory devices and writes reviewable proposals outside the repository; it never applies generated code automatically.
 - Generated Python is syntax-checked without execution. Full tests run in GitHub Actions only after a human reviews and applies a proposal.
 - The five-minute GitHub Actions job remains read-only. There is no recurring schedule, always-on worker, hosted LLM API, deployment, publishing, or repository write permission.
 - Daily reporting remains manually prepared; recurring reporting has not been enabled.
 
 ## Local LLM setup
 
-See [docs/LOCAL_LLM_RUNTIME.md](docs/LOCAL_LLM_RUNTIME.md). Ollama and the small local model must be installed on the Mac before the LLM roles are connected. A 2015 Intel MacBook Pro with 8 GB RAM may run a 1.5B model slowly; performance is not guaranteed.
+See [docs/LOCAL_LLM_RUNTIME.md](docs/LOCAL_LLM_RUNTIME.md). Run `python3 scripts/hardware_profile.py` to inspect the device and model recommendations. LLM inference is optional; deterministic features remain available on older or unsupported machines.
 
 ## Repository map
 
@@ -42,7 +42,8 @@ See [docs/LOCAL_LLM_RUNTIME.md](docs/LOCAL_LLM_RUNTIME.md). Ollama and the small
 - `orchestration/` — supervised workflow, handoff contract, and approval matrix.
 - `scripts/guarded_audit.py` — dependency-free repository integrity checks.
 - `scripts/agent_team.py` — bounded deterministic agent runner.
-- `scripts/local_agent.py` — optional local Ollama planner, code builder, and reviewer.
+- `scripts/local_agent.py` — optional adaptive local Ollama planner, code builder, and reviewer.
+- `scripts/hardware_profile.py` — dependency-free cross-platform hardware detection and model selection.
 - `tests/` — offline tests for deterministic and local-agent safety behaviour.
 - `.github/workflows/guarded-audit.yml` — pull-request/manual guarded agent pipeline.
 - `dashboard/` — self-contained static dashboard (manual snapshot; not live-connected).

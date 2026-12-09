@@ -54,4 +54,4 @@ Local Ollama integration and supervised proposal workflow are implemented. Runti
 ## Evidence
 - Feature branch: feat/level-4-command-centre-foundation
 - Pull request: https://github.com/jhirmal10-droid/AI-Organisation-Command-Centre./pull/1
-- CI evidence: pending this task's workflow run.
+- CI evidence: successful workflow run 48219954586 (15 offline tests passed; local model inference not run).

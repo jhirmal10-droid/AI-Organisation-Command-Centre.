@@ -78,7 +78,7 @@ class TaskExecutorTests(unittest.TestCase):
             plan = TASKS.make_plan(path)
             self.assertEqual(plan["execution_mode"], "PLAN_ONLY")
             self.assertFalse(plan["side_effects_executed"])
-            self.assertIn("never", plan["note"])
+            self.assertIn("does not run", plan["note"])
 
     def test_queue_ids_match_records(self):
         original_records, original_queue = TASKS.RECORDS, TASKS.QUEUE

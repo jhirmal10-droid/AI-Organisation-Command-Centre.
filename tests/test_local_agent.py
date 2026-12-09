@@ -60,6 +60,8 @@ class LocalAgentSafetyTests(unittest.TestCase):
         with patch.dict("os.environ", {"OLLAMA_HOST": "http://example.com:11434"}):
             with self.assertRaises(AGENT.AgentError):
                 AGENT.ollama("model", [])
+            with self.assertRaises(AGENT.AgentError):
+                AGENT.installed_models()
 
 if __name__ == "__main__":
     unittest.main()

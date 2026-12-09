@@ -22,6 +22,7 @@ class LocalAgentSafetyTests(unittest.TestCase):
             ".github/workflows/deploy.yml", "tasks/QUEUE.md",
             "docs/AUTONOMY_POLICY.md", "scripts/local_agent.py",
             "secrets/private.pem", "dashboard/index.html",
+            "scripts/.env", "docs/client_secret.md", "scripts/api_token.py",
         )
         for path in paths:
             with self.subTest(path=path), self.assertRaises(AGENT.AgentError):
@@ -39,6 +40,12 @@ class LocalAgentSafetyTests(unittest.TestCase):
     def test_unapproved_root_is_rejected(self):
         with self.assertRaises(AGENT.AgentError):
             AGENT.safe_path("orchestration/APPROVAL_MATRIX.md")
+
+    def test_remote_ollama_endpoint_is_rejected(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"OLLAMA_HOST": "http://example.com:11434"}):
+            with self.assertRaises(AGENT.AgentError):
+                AGENT.ollama("model", [])
 
 if __name__ == "__main__":
     unittest.main()

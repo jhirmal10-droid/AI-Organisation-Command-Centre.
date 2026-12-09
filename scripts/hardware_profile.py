@@ -15,7 +15,7 @@ def memory_gib():
     try:
         if system == "linux":
             text = Path("/proc/meminfo").read_text(encoding="ascii")
-            match = re.search(r"^MemTotal:\\s+(\\d+)\\s+kB", text, re.M)
+            match = re.search(r"^MemTotal:\s+(\d+)\s+kB", text, re.M)
             if match:
                 return round(int(match.group(1)) / 1024 / 1024, 1)
         elif system == "darwin":

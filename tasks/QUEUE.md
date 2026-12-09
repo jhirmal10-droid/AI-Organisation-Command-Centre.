@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | TASK-001 | Build guarded task-planning and validation layer | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; successful workflow run 48216053891 |
 | TASK-002 | Connect supervised local LLM planning, coding, and review | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; workflow run 48220289456 passed; 17 offline tests |
-| TASK-003 | Add hardware-adaptive runtime for older and newer computers | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; hardware profile and auto model selection; CI pending |
+| TASK-003 | Add hardware-adaptive runtime for older and newer computers | P1 | Command Centre Builder | REVIEW | AED 0 | Draft PR #1; workflow run 48221243913 passed; 25 offline tests |
 
 ## Intake rule
 

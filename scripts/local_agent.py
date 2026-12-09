@@ -53,6 +53,9 @@ def object_json(raw):
 
 def installed_models():
     host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    parsed = urllib.parse.urlparse(host)
+    if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+        raise AgentError("Only loopback Ollama endpoints are allowed.")
     try:
         with urllib.request.urlopen(host + "/api/tags", timeout=10) as response:
             return [x.get("name", "") for x in json.load(response).get("models", [])]

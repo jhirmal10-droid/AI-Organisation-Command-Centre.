@@ -41,6 +41,20 @@ class LocalAgentSafetyTests(unittest.TestCase):
         with self.assertRaises(AGENT.AgentError):
             AGENT.safe_path("orchestration/APPROVAL_MATRIX.md")
 
+    def test_static_review_parses_without_executing_generated_code(self):
+        results = AGENT.static_review([{
+            "path": "scripts/proposal.py",
+            "content": "raise RuntimeError('must not execute')",
+        }])
+        self.assertEqual(results[0]["status"], "STATIC_PASS")
+
+    def test_static_review_flags_python_syntax_errors(self):
+        results = AGENT.static_review([{
+            "path": "scripts/proposal.py",
+            "content": "def broken(:",
+        }])
+        self.assertEqual(results[0]["status"], "FAIL")
+
     def test_remote_ollama_endpoint_is_rejected(self):
         from unittest.mock import patch
         with patch.dict("os.environ", {"OLLAMA_HOST": "http://example.com:11434"}):

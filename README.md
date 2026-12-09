@@ -15,19 +15,26 @@ A zero-budget, guarded-autonomy command centre for planning, coordinating, audit
 ## Current implementation
 
 - A guarded GitHub Actions pipeline runs on pull requests targeting `main` and manual dispatch.
-- Five deterministic agents run: Chief of Staff, Repository Auditor, Policy Guardian, Quality Reviewer, and Reporting Analyst.
-- Agents use Python's standard library, no secrets, no network calls, and `contents: read` only.
-- The pipeline runs a repository integrity audit and offline unit tests, then writes findings to the ephemeral Actions job summary.
-- The job has a five-minute timeout. There is no recurring schedule, always-on worker, LLM API, paid service, deployment, publishing, or repository write permission.
+- Six deterministic governance agents run in GitHub Actions: Chief of Staff, Repository Auditor, Policy Guardian, Quality Reviewer, Task Planner, and Reporting Analyst.
+- The GitHub Actions pipeline uses Python's standard library, no secrets, no network calls, and `contents: read` only.
+- The pipeline runs repository integrity checks, task validation, and offline unit tests, then writes findings to the ephemeral Actions job summary.
+- An optional local Ollama runtime adds LLM Task Planner, Code Builder, and Reviewer passes. It is on-demand and runs on the user's Mac, not in GitHub Actions.
+- The local runtime uses no API key or paid inference. It writes reviewable proposals outside the repository and never applies generated code automatically.
+- Generated Python is syntax-checked without execution. Full tests run in GitHub Actions only after a human reviews and applies a proposal.
+- The five-minute GitHub Actions job remains read-only. There is no recurring schedule, always-on worker, hosted LLM API, deployment, publishing, or repository write permission.
 - Daily reporting remains manually prepared; recurring reporting has not been enabled.
-- Research Analyst, Builder, and Content Producer remain inactive specialist roles.
+
+## Local LLM setup
+
+See [docs/LOCAL_LLM_RUNTIME.md](docs/LOCAL_LLM_RUNTIME.md). Ollama and the small local model must be installed on the Mac before the LLM roles are connected. A 2015 Intel MacBook Pro with 8 GB RAM may run a 1.5B model slowly; performance is not guaranteed.
 
 ## Repository map
 
 - `docs/ARCHITECTURE.md` — system boundaries and operating model.
 - `docs/OPERATING_POLICY.md` — permissions, approvals, and safety rules.
 - `docs/AUTONOMY_POLICY.md` — guarded autonomy scope and action boundaries.
-- `docs/AGENT_CATALOG.md` — active deterministic agents and inactive specialist roles.
+- `docs/AGENT_CATALOG.md` — deterministic and optional local LLM roles.
+- `docs/LOCAL_LLM_RUNTIME.md` — Ollama setup and local agent instructions.
 - `docs/ROADMAP.md` — staged implementation plan.
 - `reports/` — daily reporting format and verified reports.
 - `agents/` — agent operating contract.
@@ -35,7 +42,8 @@ A zero-budget, guarded-autonomy command centre for planning, coordinating, audit
 - `orchestration/` — supervised workflow, handoff contract, and approval matrix.
 - `scripts/guarded_audit.py` — dependency-free repository integrity checks.
 - `scripts/agent_team.py` — bounded deterministic agent runner.
-- `tests/test_agent_team.py` — offline tests for agent behaviour.
+- `scripts/local_agent.py` — optional local Ollama planner, code builder, and reviewer.
+- `tests/` — offline tests for deterministic and local-agent safety behaviour.
 - `.github/workflows/guarded-audit.yml` — pull-request/manual guarded agent pipeline.
 - `dashboard/` — self-contained static dashboard (manual snapshot; not live-connected).
 
@@ -44,16 +52,18 @@ A zero-budget, guarded-autonomy command centre for planning, coordinating, audit
 1. Capture a bounded objective, scope, budget, and acceptance criteria.
 2. Audit the relevant repository state before editing.
 3. Perform permitted work on a feature branch.
-4. Run the agent team and available validation.
-5. Prepare a draft pull request for review.
-6. Stop at approval gates.
-7. Record verified outcomes, blockers, and next steps.
+4. Run the deterministic agent team and available validation.
+5. For local LLM work, generate a plan, code proposal, static checks, and reviewer report with Ollama.
+6. Human-review and manually apply accepted proposals; then run GitHub Actions tests.
+7. Prepare a draft pull request for review and stop at approval gates.
+8. Record verified outcomes, blockers, and next steps.
 
 ## Current status
 
 **Autonomy policy:** Guarded, repository-only.  
-**Agent pipeline:** Five deterministic agents; latest workflow run passed.  
+**GitHub agent pipeline:** Six deterministic agents; latest completed workflow evidence is recorded in the PR.  
+**Local LLM roles:** Implemented but not yet connected to an installed Ollama model on the Mac.  
 **Scheduled reporting:** Not enabled.  
-**Persistent AI agents:** Not implemented; no LLM runtime or background worker.  
+**Always-on AI workers:** Not implemented.  
 **Publishing/deployment:** Not enabled.  
 **Budget:** AED 0.

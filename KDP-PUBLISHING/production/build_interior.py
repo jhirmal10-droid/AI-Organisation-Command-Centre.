@@ -83,11 +83,15 @@ def main():
             c.drawImage(ImageReader(im), x, y, width=dw, height=dh, preserveAspectRatio=True, mask="auto")
         if row.get("caption", "").strip():
             c.setFont("Helvetica", 8)
-            c.drawCentredString(width/2, 0.22*inch, row["caption"].strip()[:120])
+            c.drawCentredString(width/2, 0.45*inch, row["caption"].strip()[:120])
         c.showPage()
         # Blank reverse side to reduce marker bleed-through.
         c.showPage()
 
+    # KDP paperback manuscripts need an even page count; add a blank page if needed.
+    current_pages = 2 + len(validated)*2 + 1
+    if current_pages % 2:
+        c.showPage()
     c.setFont("Helvetica-Bold", 14)
     c.drawString(0.65*inch, height-0.9*inch, "Thank you for colouring")
     c.setFont("Helvetica", 9)
@@ -95,7 +99,10 @@ def main():
     c.showPage()
     c.save()
     print(f"Created draft interior: {args.output}")
-    print(f"PDF pages: {2 + len(validated)*2 + 1}")
+    final_pages = 2 + len(validated)*2 + 1
+    if final_pages % 2:
+        final_pages += 1
+    print(f"PDF pages: {final_pages}")
     print("REVIEW REQUIRED: inspect all pages and validate margins, bleed, page count, rights, and KDP Print Previewer.")
 
 if __name__ == "__main__":

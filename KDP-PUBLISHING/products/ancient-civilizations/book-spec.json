@@ -1,0 +1,12 @@
+{
+  "product_id": "KDP-AC-001",
+  "working_title": "Ancient Civilizations: Artefacts and Wonders Colouring Book",
+  "audience": "Adults and older teens interested in history and detailed colouring",
+  "marketplace": "Amazon.com",
+  "trim_inches": [8.5, 11],
+  "interior": "black_ink_white_paper",
+  "target_artworks": 25,
+  "art_style": "Detailed realistic monochrome line art; clean closed contours; white background; no gradients, grey fills, halftones, labels, or copyrighted modern designs",
+  "editorial_rule": "Every historical object must be checked against a reputable museum or academic source; do not imply that a modern reconstruction is an authentic surviving artefact.",
+  "status": "concept_only"
+}

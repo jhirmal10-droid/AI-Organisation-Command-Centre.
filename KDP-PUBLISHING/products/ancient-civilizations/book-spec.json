@@ -1,0 +1,29 @@
+{
+  "product_id": "KDP-AC-001",
+  "working_title": "Ancient Civilizations: A Family Coloring Journey Through the Ancient World",
+  "publishing_brand": "Atlas & Ink Press",
+  "audience": "Families and children; primary child age range 8-12 (owner-confirmed)",
+  "marketplace": "Amazon.com",
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "trim_inches": [
+    8.5,
+    11
+  ],
+  "interior": "black_ink_white_paper",
+  "target_artworks": 45,
+  "pagination_plan": "One original illustration per page, followed by a blank reverse page where practical; final page count to be determined after front matter and preflight.",
+  "art_style": "Family-friendly, clear, engaging black-and-white line art; moderately detailed shapes, strong closed contours, uncluttered backgrounds, no gradients, grey fills, halftones, labels, or copyrighted modern designs. Preserve enough open areas for children to colour.",
+  "editorial_rule": "Use age-appropriate, historically careful captions. Every factual claim and depicted cultural feature must be checked against reputable museum, academic, or heritage sources. Clearly label imaginative scenes as artist interpretations, not documented events.",
+  "cultural_respect_rule": "Represent cultures respectfully; avoid stereotypes, sacred imagery used decoratively without context, fabricated glyph translations, and treating distinct cultures or periods as interchangeable.",
+  "translation_rule": "Create English master copy first, then a human-reviewed Spanish translation; do not publish unreviewed machine translation.",
+  "ai_disclosure": "Track whether text, images, or translations are AI-generated and disclose AI-generated content to KDP where required.",
+  "status": "production_spec_locked",
+  "release_gate": "No upload, submission, or publication without explicit owner approval.",
+  "age_range": {
+    "primary": "8-12",
+    "reading_level": "Accessible family-friendly captions; concise vocabulary; historically accurate explanations"
+  }
+}

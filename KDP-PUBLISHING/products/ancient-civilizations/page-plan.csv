@@ -1,0 +1,46 @@
+page,subject,visual_brief,age_suitability,research_required
+1,Ancient Egyptian pyramid,Large stepped composition with desert landscape and simple surrounding details,Family-friendly medium detail,Verify pyramid form and period
+2,Egyptian sphinx,Respectful friendly monumental sphinx with clear shapes,Family-friendly medium detail,Verify Giza sphinx context and avoid invented claims
+3,Egyptian river life,Nile boat with reeds fish and birds,Family-friendly medium detail,Verify historical river transport and species
+4,Egyptian daily life market,Market scene with baskets pottery and produce,Family-friendly medium detail,Verify clothing goods and period
+5,Egyptian hieroglyphic wall,Original decorative symbols clearly labelled as artistic pattern not translated text,Family-friendly medium detail,Do not invent translations; verify sign forms
+6,Egyptian canopic jars,Four distinct jars arranged clearly,Family-friendly medium detail,Verify funerary context and period variation
+7,Ancient Greek temple,Temple facade with columns and olive tree,Family-friendly medium detail,Verify architectural order and period
+8,Greek amphora,Large vessel with original geometric decoration,Family-friendly medium detail,Verify vessel function and period
+9,Greek theatre,Outdoor theatre with landscape,Family-friendly medium detail,Verify theatre structure and historical context
+10,Greek trireme,Ancient ship profile on calm water,Family-friendly medium detail,Verify ship form; avoid unsupported exact details
+11,Greek mythology as ancient art,Medusa-inspired decorative shield motif without horror,Family-friendly medium detail,Label as mythological subject and verify iconography
+12,Greek Olympic games,Ancient athletic event scene,Family-friendly medium detail,Verify events and avoid modern Olympic symbols
+13,Roman aqueduct,Arches crossing a valley,Family-friendly medium detail,Verify engineering context
+14,Roman forum,Public square with buildings and columns,Family-friendly medium detail,Verify civic architecture
+15,Roman mosaic,Original geometric mosaic floor panel,Family-friendly medium detail,Use original pattern; verify mosaic context
+16,Roman villa courtyard,House courtyard with fountain and plants,Family-friendly medium detail,Verify domestic architecture
+17,Roman road and milestone,Stone road with milestone and cart,Family-friendly medium detail,Verify road construction and milestone context
+18,Roman coin and laurel,Original fictionalized coin design with laurel,Family-friendly medium detail,Do not copy an actual coin; verify symbolism
+19,Indus Valley city street,Reconstructed street scene with drainage and buildings,Family-friendly medium detail,Verify site evidence; mark reconstruction as interpretive
+20,Indus Valley seals,Original animal-inspired seal designs not copied from specific artefacts,Family-friendly medium detail,Do not claim undeciphered script has a known translation
+21,Indus Valley pottery,Distinct pottery shapes and simple motifs,Family-friendly medium detail,Verify regional forms and period
+22,Ancient Indian stepwell,Historically informed stepwell scene,Family-friendly medium detail,Verify region and period; distinguish later examples
+23,Ancient Indian market,Trade scene with textiles and goods,Family-friendly medium detail,Verify goods and chronology
+24,Ancient Chinese bronze vessel,Decorative vessel with original motifs,Family-friendly medium detail,Verify period and function
+25,Great Wall of China,Wall winding over hills,Family-friendly medium detail,Explain construction occurred across multiple periods
+26,Ancient Chinese writing,Brush inkstone and bamboo slips,Family-friendly medium detail,Verify materials and historical period
+27,Chinese compass history,Early compass-inspired object clearly contextualized,Family-friendly medium detail,Verify period and avoid modern compass design
+28,Ancient Chinese courtyard,Traditional courtyard scene tied to a specified period,Family-friendly medium detail,Verify period-specific architecture
+29,Maya stepped temple,Temple rising above jungle canopy,Family-friendly medium detail,Verify Maya site context and period
+30,Maya stela,Original non-textual carved monument composition,Family-friendly medium detail,Do not invent glyph translations; verify iconographic context
+31,Maya observatory and sky,Historically informed architecture with stars,Family-friendly medium detail,Verify site and avoid unsupported astronomy claims
+32,Aztec market,Market with produce textiles and pottery,Family-friendly medium detail,Verify Tenochtitlan context and period
+33,Aztec monumental architecture,Temple precinct scene,Family-friendly medium detail,Respectful depiction; verify historical context
+34,Inca mountain terraces,Andean terraces and mountain landscape,Family-friendly medium detail,Verify agricultural context and region
+35,Inca stonework,Precisely fitted stone wall detail,Family-friendly medium detail,Verify construction context; avoid myths
+36,Inca suspension bridge,Historically informed rope bridge landscape,Family-friendly medium detail,Verify materials and use
+37,Ancient Mesopotamian ziggurat,Stepped temple tower in city setting,Family-friendly medium detail,Verify period and region
+38,Cuneiform clay tablet,Tablet with copied authentic sign examples only if verified,Family-friendly medium detail,No invented translation; source sign examples
+39,Mesopotamian cylinder seal,Original seal-style scene not copied from artefacts,Family-friendly medium detail,Verify function and period
+40,Persian garden,Geometric garden with water channels,Family-friendly medium detail,Specify period and verify design features
+41,Persian relief architecture,Original architectural relief-inspired composition,Family-friendly medium detail,Verify site and chronology
+42,Ancient African trade city,Historically grounded scene from a named ancient African culture and period,Family-friendly medium detail,Select and verify a specific culture and period before art
+43,Ancient Nubian pyramids,Distinct Nubian pyramid landscape,Family-friendly medium detail,Verify Meroitic/Nubian context; distinguish from Egyptian pyramids
+44,Ancient seafaring trade,Historically grounded ship and trade goods,Family-friendly medium detail,Choose a specific culture and period; verify cargo and vessel
+45,Ancient world map,Stylized educational map showing approximate locations of featured cultures,Family-friendly medium detail,Fact-check geography and clearly label as modern explanatory map

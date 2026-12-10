@@ -1,0 +1,20 @@
+{
+  "title": "Example: A Botanical Line Art Colouring Collection",
+  "audience": "Adults who enjoy detailed botanical colouring",
+  "marketplace": "Amazon.com",
+  "trim_inches": [8.5, 11],
+  "page_count": 100,
+  "interior": "black_ink_white_paper",
+  "contains_ai_generated_content": false,
+  "kdp_ai_disclosure_required": false,
+  "assets": [
+    {
+      "filename": "example-leaf-study.svg",
+      "creator": "Publisher-created original artwork",
+      "source_url": "https://example.invalid/original-work-record",
+      "license": "Publisher-owned original work",
+      "commercial_use": "yes",
+      "creation_type": "human-created"
+    }
+  ]
+}
